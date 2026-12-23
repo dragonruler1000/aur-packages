@@ -12,6 +12,8 @@ url="https://github.com/dragonruler1000/wlpipes"
 license=('MIT')
 depends=('glibc' 'wayland' 'libglvnd')
 makedepends=('git' 'zig>=0.17.0' 'wayland-protocols' 'pkgconf')
+provides=('wlpipes')
+conflicts=('wlpipes')
 optdepends=('hypridle: run the screensaver after an idle timeout'
             'hyprlock: lock the session once the screensaver has been running')
 options=('!debug')
@@ -21,6 +23,11 @@ options=('!debug')
 # fixes the revision, not a checksum over a tarball GitHub regenerates.
 source=("$pkgname::git+$url.git#tag=v$pkgver")
 sha256sums=('SKIP')
+
+pkgver() {
+  cd wlpipes
+  git describe --long --tags | sed 's/^v//;s/\([^-]*-g\)/r\1/;s/-/./g'
+}
 
 prepare() {
 	cd "$srcdir/$pkgname"
